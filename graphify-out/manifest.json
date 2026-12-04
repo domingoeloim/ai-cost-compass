@@ -1,0 +1,50 @@
+{
+  "Model.js": {
+    "mtime": 1796418044.4114497,
+    "seen": 1796418925.334225,
+    "ast_hash": "d71da2ce40a8c0b1fe2b961cde7c31f3",
+    "semantic_hash": ""
+  },
+  "install.sh": {
+    "mtime": 1796418611.1473804,
+    "seen": 1796418925.334228,
+    "ast_hash": "f644443886ca71046864beec7f82433d",
+    "semantic_hash": ""
+  },
+  "manifest.json": {
+    "mtime": 1796417802.7373965,
+    "seen": 1796418925.3342297,
+    "ast_hash": "08dd0c6dd607f7acb3fe2e05105a7adf",
+    "semantic_hash": ""
+  },
+  "project_scan.py": {
+    "mtime": 1796418965.9948668,
+    "seen": 1796418993.7256935,
+    "ast_hash": "56d1fc37052bd710f71feac3967d8b1a",
+    "semantic_hash": ""
+  },
+  "tests/model.test.js": {
+    "mtime": 1796418397.366578,
+    "seen": 1796418925.3342326,
+    "ast_hash": "ad4daa89ce64fb84ffc4d086e73b360a",
+    "semantic_hash": ""
+  },
+  "tests/test_project_scan.py": {
+    "mtime": 1796418297.9576316,
+    "seen": 1796418925.3342335,
+    "ast_hash": "7079db3bebc492f276e6c24277f9fb22",
+    "semantic_hash": ""
+  },
+  "DESIGN.md": {
+    "mtime": 1796418297.8726325,
+    "seen": 1796418925.334235,
+    "ast_hash": "77de408e16520ece095dcb2c107cd69b",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1796418966.0238664,
+    "seen": 1796418993.725703,
+    "ast_hash": "2a8262f15f25c940d10dbe24c29c5399",
+    "semantic_hash": ""
+  }
+}

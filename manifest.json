@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "maeder.ai-cost-compass",
+  "name": "AI Cost Compass",
+  "version": "0.1.0",
+  "author": "Maeder",
+  "license": "MIT",
+  "description": "DeepSeek peak-hour planner, OpenCode Go quota overview, and project-aware prompts for Hermes and OpenCode.",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "Panel.qml" },
+  "barWidget": {
+    "displayName": "AI Cost Compass",
+    "description": "Shows verified DeepSeek off-peak windows, Go usage and copy-ready prompts for your projects.",
+    "category": "AI",
+    "aliases": ["ai-cost-compass", "peak-hours", "deepseek-budget"],
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
