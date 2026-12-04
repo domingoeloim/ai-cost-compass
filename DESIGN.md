@@ -2,30 +2,32 @@
 
 ## Direction
 
-Native Omarchy bar panel for a developer who wants one glanceable decision: use DeepSeek now, wait for the lower API rate, or conserve the OpenCode Go quota. French copy, dense but calm, dark surface, high contrast, short labels and visible copy actions.
+Native Omarchy utility for checking DeepSeek's current rate, the next cheaper window, OpenCode Go quota, and project prompts. The bar stays icon-only. The panel uses a calm slate palette, soft neumorphic surfaces, clear French labels, and obvious copy actions.
 
-## Evidence and choices
+## What changed
 
-- **Structure reference — Composio:** compact developer-tool cards, terminal-like information groups and restrained hierarchy.
-- **Surface reference — ClickHouse:** near-black canvas, elevated dark cards and a single bright yellow-green action accent.
-- This is a native 500 px desktop panel, not a marketing page. Website hero, responsive breakpoints and promotional claims from either reference are deliberately excluded.
-- UI-UX Pro Max recommended an OLED dark dashboard and technical typography. Omarchy's installed font and spacing tokens win over external font downloads.
+The previous pass used a near-black canvas with a fluorescent yellow-green accent. That direction was selected without user review and did not meet the requested professional look. The current surface follows the installed Omarchy popup background and text, with restrained sage and clay accents. Those neutral roles adapt with the active Omarchy theme.
 
 ## Tokens
 
 | Role | Value |
 |---|---|
-| Canvas | `#101214` |
-| Card | `#191d20` |
-| Raised card | `#22282c` |
-| Text | Omarchy foreground |
-| Muted text | Omarchy foreground darkened 1.6× |
-| Primary action | `#e5ff63` |
-| Success / off-peak | `#67d79a` |
-| Peak warning | `#ffb86b` |
-| Card radius | 14 px |
-| Hero radius | 18 px |
-| Small control radius | 8–9 px |
-| Spacing | Omarchy `Style.space()` scale |
+| Canvas | Omarchy `Commons.Color.popups.background` |
+| Text | Omarchy `Commons.Color.popups.text` |
+| Secondary text | Omarchy `Commons.Color.muted` |
+| Raised surface | Canvas with a small luminance lift |
+| Positive accent | Sage `#78a197` |
+| Peak accent | Clay `#c28b6d` |
+| Relief | Soft shadow and fine highlight derived from the canvas |
+| Card radius | 16–20 px |
+| Control height | 42–46 px |
 
-Accent, warning and success states include text labels, so color is never the only signal. Prompt actions are native keyboard focusable buttons and copy using Omarchy's Wayland clipboard tool.
+## Interaction and hierarchy
+
+- The bar trigger is one robot glyph with no adjacent status text.
+- The first panel card answers whether the current API rate is low and when the next low rate begins.
+- The UTC schedule precedes model prices; fixed OpenCode Go subscription quotas stay separate from direct API savings.
+- Project and agent selection use Omarchy's native keyboard-accessible dropdowns.
+- Copy actions are 46 px high, focusable, and describe whether the snippet goes at the beginning or end of a prompt.
+- Status text includes words as well as restrained color so color is never the only signal.
+- Project discovery stays local and remains summarized in the panel footer.

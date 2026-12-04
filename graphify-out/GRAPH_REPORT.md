@@ -1,17 +1,17 @@
 # Graph Report - ai-cost-compass  (2026-12-04)
 
 ## Corpus Check
-- 9 files · ~2,362 words
+- 9 files · ~2,860 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 3 file(s) not represented in the graph (top: (none) 2, .qml 1)
+- Unclassified: 4 file(s) not represented in the graph (top: (none) 2, .qml 2)
 
 ## Summary
-- 72 nodes · 85 edges · 9 communities (6 shown, 3 thin omitted)
+- 73 nodes · 86 edges · 9 communities (6 shown, 3 thin omitted)
 - Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 8 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `95c951a9`
+- Built from commit: `8d33cd50`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -29,13 +29,13 @@
 ## God Nodes (most connected - your core abstractions)
 1. `AI Cost Compass` - 10 edges
 2. `barWidget` - 7 edges
-3. `main()` - 5 edges
-4. `project_list()` - 5 edges
-5. `installed_skills()` - 4 edges
-6. `isPeakAt()` - 4 edges
-7. `stack_for()` - 4 edges
+3. `AI Cost Compass — design system` - 5 edges
+4. `main()` - 5 edges
+5. `project_list()` - 5 edges
+6. `installed_skills()` - 4 edges
+7. `isPeakAt()` - 4 edges
 8. `parseGoUsage()` - 4 edges
-9. `AI Cost Compass — design system` - 4 edges
+9. `stack_for()` - 4 edges
 10. `ProjectScanTests` - 3 edges
 
 ## Surprising Connections (you probably didn't know these)
@@ -68,8 +68,8 @@ Cohesion: 0.18
 Nodes (10): AI Cost Compass, Features, Install, Marketplace listing, Pricing and quota behavior, Privacy, Remove, Requirements (+2 more)
 
 ### Community 7 - "AI Cost Compass — design system"
-Cohesion: 0.40
-Nodes (4): AI Cost Compass — design system, Direction, Evidence and choices, Tokens
+Cohesion: 0.33
+Nodes (5): AI Cost Compass — design system, Direction, Interaction and hierarchy, Tokens, What changed
 
 ## Knowledge Gaps
 - **3 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
@@ -78,4 +78,4 @@ Nodes (4): AI Cost Compass — design system, Direction, Evidence and choices, T
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `barWidget` connect `barWidget` to `manifest.json`?**
-  _High betweenness centrality (0.033) - this node is a cross-community bridge._
+  _High betweenness centrality (0.032) - this node is a cross-community bridge._

@@ -19,7 +19,7 @@ An Omarchy bar widget for DeepSeek peak pricing, OpenCode Go quota visibility, a
 omarchy plugin add https://github.com/domingoeloim/ai-cost-compass.git --enable
 ```
 
-For a local checkout, run `bash ./install.sh`. It copies the four runtime files, validates the plugin, enables it in `centerEnd`, and restarts the Omarchy shell.
+For a local checkout, run `bash ./install.sh`. It copies the runtime files, validates the plugin, enables it in `centerEnd`, and restarts the Omarchy shell.
 
 ## Use
 
