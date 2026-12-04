@@ -52,5 +52,17 @@
     "seen": 1796420610.8574252,
     "ast_hash": "c16f8d19109fa3abacff25bb7cc31b77",
     "semantic_hash": ""
+  },
+  "preview.png": {
+    "mtime": 1796420842.162092,
+    "seen": 1796421494.9995162,
+    "ast_hash": "1e58168bf748f3f06f7c49f0faf45aa2",
+    "semantic_hash": ""
+  },
+  "preview.svg": {
+    "mtime": 1796420838.7181244,
+    "seen": 1796421494.9995224,
+    "ast_hash": "485d59ac2be627119e45dea1179aa392",
+    "semantic_hash": ""
   }
 }

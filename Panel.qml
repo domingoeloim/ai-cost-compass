@@ -43,11 +43,6 @@ Panel {
   implicitWidth: trigger.implicitWidth
   implicitHeight: trigger.implicitHeight
 
-  function open() { opened = true }
-  function close() { opened = false }
-  function openFromHotkey() { opened = true }
-  function togglePanel() { opened = !opened }
-
   function scanProjects() {
     if (!projectScan.running) projectScan.running = true
   }
@@ -125,13 +120,10 @@ Panel {
   BarIconButton {
     id: trigger
     bar: root.bar
-    text: ""
-    labelText: root.bar && root.bar.vertical ? "AI" : "AI " + (root.peak ? "PEAK" : "LOW")
-    slotSize: Style.bar.iconSlot * (root.bar && root.bar.vertical ? 1 : 3.2)
-    active: root.peak
-    activeColor: root.orange
-    tooltipText: root.peak ? "DeepSeek API : tarif de pointe · cliquer pour le prochain tarif réduit" : "DeepSeek API : tarif réduit · cliquer pour le planning"
-    onPressed: function(buttonCode) { root.togglePanel() }
+    text: "󰚩"
+    slotSize: Style.bar.iconSlot
+    tooltipText: "AI Cost Compass"
+    onPressed: function(buttonCode) { root.toggle() }
   }
 
   KeyboardPanel {
