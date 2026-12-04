@@ -6,15 +6,15 @@
     "semantic_hash": ""
   },
   "install.sh": {
-    "mtime": 1796418611.1473804,
-    "seen": 1796418925.334228,
-    "ast_hash": "f644443886ca71046864beec7f82433d",
+    "mtime": 1796420599.2163732,
+    "seen": 1796420610.857414,
+    "ast_hash": "da78e7f57a34e619e121da30fb10aab5",
     "semantic_hash": ""
   },
   "manifest.json": {
-    "mtime": 1796417802.7373965,
-    "seen": 1796418925.3342297,
-    "ast_hash": "08dd0c6dd607f7acb3fe2e05105a7adf",
+    "mtime": 1796419797.5879192,
+    "seen": 1796419853.37361,
+    "ast_hash": "8db28d5653e470a209d98b40825ab749",
     "semantic_hash": ""
   },
   "project_scan.py": {
@@ -42,9 +42,15 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796418966.0238664,
-    "seen": 1796418993.725703,
-    "ast_hash": "2a8262f15f25c940d10dbe24c29c5399",
+    "mtime": 1796420251.7186391,
+    "seen": 1796420610.8574274,
+    "ast_hash": "b7fd6bcc4c046bc5add696f5d15e8595",
+    "semantic_hash": ""
+  },
+  "MARKETPLACE.md": {
+    "mtime": 1796420251.7666388,
+    "seen": 1796420610.8574252,
+    "ast_hash": "c16f8d19109fa3abacff25bb7cc31b77",
     "semantic_hash": ""
   }
 }

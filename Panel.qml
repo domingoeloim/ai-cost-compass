@@ -1,5 +1,5 @@
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls as Controls
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
@@ -10,8 +10,8 @@ import "Model.js" as Model
 
 Panel {
   id: root
-  moduleName: "maeder.ai-cost-compass"
-  ipcTarget: "maeder.ai-cost-compass.panel"
+  moduleName: "io.github.domingoeloim.ai-cost-compass"
+  ipcTarget: "io.github.domingoeloim.ai-cost-compass.panel"
   manageIpc: true
 
   property var projects: []
@@ -24,14 +24,14 @@ Panel {
   property double nowMs: Date.now()
 
   readonly property string home: Quickshell.env("HOME") || ""
-  readonly property string pluginDir: home + "/.config/omarchy/plugins/maeder.ai-cost-compass"
+  readonly property string pluginDir: home + "/.config/omarchy/plugins/io.github.domingoeloim.ai-cost-compass"
   readonly property string stateDir: (Quickshell.env("XDG_STATE_HOME") || home + "/.local/state")
   readonly property string usageFile: stateDir + "/omarchy/agents/usage/opencode.json"
   readonly property var project: selectedProjectIndex >= 0 && selectedProjectIndex < projects.length ? projects[selectedProjectIndex] : null
   readonly property var recommendedSkills: Model.skillsForStack(installedSkills, project ? project.stack : [])
   readonly property bool peak: Model.isPeakAt(nowMs)
   readonly property double nextOffPeakMs: Model.nextOffPeak(nowMs)
-  readonly property color ink: bar ? bar.foreground : Commons.Color.foreground
+  readonly property color ink: bar && bar.barForeground.a > 0 ? bar.barForeground : (bar ? bar.foreground : Commons.Color.foreground)
   readonly property color muted: Qt.darker(ink, 1.6)
   readonly property color canvas: "#101214"
   readonly property color surface: "#191d20"
@@ -126,8 +126,10 @@ Panel {
     id: trigger
     bar: root.bar
     text: ""
-    labelText: "AI " + (root.peak ? "PEAK" : "LOW")
-    slotSize: Style.bar.iconSlot * 3.2
+    labelText: root.bar && root.bar.vertical ? "AI" : "AI " + (root.peak ? "PEAK" : "LOW")
+    slotSize: Style.bar.iconSlot * (root.bar && root.bar.vertical ? 1 : 3.2)
+    active: root.peak
+    activeColor: root.orange
     tooltipText: root.peak ? "DeepSeek API : tarif de pointe · cliquer pour le prochain tarif réduit" : "DeepSeek API : tarif réduit · cliquer pour le planning"
     onPressed: function(buttonCode) { root.togglePanel() }
   }
@@ -298,7 +300,7 @@ Panel {
           Layout.fillWidth: true
           Text { text: "PROMPTS PAR PROJET"; color: root.ink; font.pixelSize: 12; font.weight: Font.Bold; font.letterSpacing: 0.7 }
           Item { Layout.fillWidth: true }
-          Button {
+          Controls.Button {
             text: "Actualiser"
             onClicked: root.scanProjects()
             contentItem: Text { text: parent.text; color: root.accent; font.pixelSize: 10; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
@@ -309,7 +311,7 @@ Panel {
         RowLayout {
           Layout.fillWidth: true
           spacing: Style.space(8)
-          ComboBox {
+          Controls.ComboBox {
             id: projectPicker
             Layout.fillWidth: true
             model: root.projects
@@ -319,7 +321,7 @@ Panel {
             onActivated: root.selectedProjectIndex = currentIndex
             implicitHeight: 40
           }
-          ComboBox {
+          Controls.ComboBox {
             Layout.preferredWidth: 132
             model: ["OpenCode", "Hermes"]
             currentIndex: root.selectedAgent === "Hermes" ? 1 : 0
@@ -362,7 +364,7 @@ Panel {
             RowLayout {
               Layout.fillWidth: true
               spacing: Style.space(8)
-              Button {
+              Controls.Button {
                 Layout.fillWidth: true
                 text: root.copiedLabel === "Début copié" ? "✓ Copié" : "▣  Prompt de début"
                 enabled: !!root.project
@@ -370,7 +372,7 @@ Panel {
                 contentItem: Text { text: parent.text; color: root.canvas; font.pixelSize: 11; font.weight: Font.Bold; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
                 background: Rectangle { color: parent.enabled ? root.accent : "#5d6540"; radius: 9 }
               }
-              Button {
+              Controls.Button {
                 Layout.fillWidth: true
                 text: root.copiedLabel === "Fin copiée" ? "✓ Copié" : "▣  Prompt de fin"
                 enabled: !!root.project

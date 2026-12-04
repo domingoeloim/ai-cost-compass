@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="82" y1="45" x2="1117" y2="760" gradientUnits="userSpaceOnUse"><stop stop-color="#222b2a"/><stop offset="1" stop-color="#101214"/></linearGradient>
+    <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1ff89"/><stop offset="1" stop-color="#c7eb48"/></linearGradient>
+    <filter id="shadow" x="100" y="82" width="1000" height="640" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="22"/></filter>
+  </defs>
+  <rect width="1200" height="760" rx="34" fill="url(#bg)"/>
+  <circle cx="1000" cy="94" r="180" fill="#c9eb56" fill-opacity=".08" filter="url(#shadow)"/>
+  <path d="M0 34a34 34 0 0 1 34-34h1132a34 34 0 0 1 34 34v28H0V34Z" fill="#0c0e0f"/>
+  <circle cx="28" cy="31" r="6" fill="#ff776f"/><circle cx="49" cy="31" r="6" fill="#efc76c"/><circle cx="70" cy="31" r="6" fill="#7ecf8c"/>
+  <text x="600" y="37" text-anchor="middle" fill="#8e9994" font-family="Inter,Arial,sans-serif" font-size="13">Omarchy · AI Cost Compass</text>
+  <rect x="28" y="84" width="1144" height="646" rx="25" fill="#15191a" stroke="#30383a"/>
+  <text x="66" y="134" fill="#e9eee8" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2.2">AI COST COMPASS</text>
+  <text x="66" y="160" fill="#87918c" font-family="Inter,Arial,sans-serif" font-size="13">DeepSeek · OpenCode Go · tes projets</text>
+  <rect x="980" y="112" width="152" height="34" rx="17" fill="#183728"/><circle cx="1000" cy="129" r="4" fill="#74dfa3"/>
+  <text x="1013" y="134" fill="#8ce7b2" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing=".8">HEURE CREUSE</text>
+  <rect x="66" y="188" width="1066" height="166" rx="20" fill="#101415" stroke="#333d3c"/>
+  <text x="96" y="231" fill="#e8eee5" font-family="Inter,Arial,sans-serif" font-size="25" font-weight="650">Tu es déjà au tarif réduit</text>
+  <text x="96" y="260" fill="#a3ada7" font-family="Inter,Arial,sans-serif" font-size="14">Économise 50 % sur les tarifs API DeepSeek documentés.</text>
+  <text x="96" y="310" fill="#c8d0ca" font-family="Inter,Arial,sans-serif" font-size="12">Créneaux de pointe UTC : lun–ven · 01–04 h et 06–10 h</text>
+  <circle cx="1035" cy="270" r="52" fill="#202722" stroke="#e5ff63" stroke-width="2"/>
+  <text x="1035" y="270" text-anchor="middle" fill="#e5ff63" font-family="Inter,Arial,sans-serif" font-size="28" font-weight="750">−50%</text>
+  <text x="1035" y="291" text-anchor="middle" fill="#e8eee5" font-family="Inter,Arial,sans-serif" font-size="10">hors pointe</text>
+  <text x="66" y="390" fill="#e8eee5" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1.4">PRIX DIRECTS DEEPSEEK</text>
+  <text x="1132" y="390" text-anchor="end" fill="#8f9b95" font-family="Inter,Arial,sans-serif" font-size="11">USD / 1 M tokens</text>
+  <rect x="66" y="408" width="344" height="106" rx="16" fill="#1a2021" stroke="#30393a"/>
+  <text x="86" y="438" fill="#e8eee5" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650">DeepSeek V4.1 Flash</text>
+  <text x="86" y="465" fill="#9da9a2" font-family="Inter,Arial,sans-serif" font-size="12">Entrée  $0.150  ·  Cache  $0.003</text>
+  <text x="86" y="493" fill="#e5ff63" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700">Sortie  $0.60       −50 % en heure creuse</text>
+  <rect x="426" y="408" width="344" height="106" rx="16" fill="#1a2021" stroke="#30393a"/>
+  <text x="446" y="438" fill="#e8eee5" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650">DeepSeek V4 Pro</text>
+  <text x="446" y="465" fill="#9da9a2" font-family="Inter,Arial,sans-serif" font-size="12">Entrée  $0.660  ·  Cache  $0.022</text>
+  <text x="446" y="493" fill="#e5ff63" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700">Sortie  $1.98       −50 % en heure creuse</text>
+  <rect x="786" y="408" width="346" height="106" rx="16" fill="#22282b"/>
+  <text x="808" y="438" fill="#e8eee5" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650">OpenCode Go</text>
+  <text x="808" y="464" fill="#e5ff63" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing=".7">ABONNEMENT · QUOTAS</text>
+  <text x="808" y="492" fill="#9da9a2" font-family="Inter,Arial,sans-serif" font-size="12">Heures creuses ≠ remise sur le forfait</text>
+  <path d="M66 546h1066" stroke="#30393a"/>
+  <text x="66" y="582" fill="#e8eee5" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1.4">PROMPTS PAR PROJET</text>
+  <rect x="66" y="602" width="456" height="82" rx="15" fill="#1a2021" stroke="#30393a"/>
+  <text x="88" y="630" fill="#e8eee5" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="650">Mon projet · Python · Git · AGENTS.md</text>
+  <text x="88" y="655" fill="#a9e6c0" font-family="Inter,Arial,sans-serif" font-size="12">Skills recommandés : python-patterns · pytest</text>
+  <rect x="544" y="602" width="274" height="82" rx="13" fill="url(#lime)"/>
+  <text x="681" y="649" text-anchor="middle" fill="#182014" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="750">▣  Prompt de début</text>
+  <rect x="832" y="602" width="300" height="82" rx="13" fill="#22282b" stroke="#41494d"/>
+  <text x="982" y="649" text-anchor="middle" fill="#e8eee5" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="650">▣  Prompt de fin</text>
+  <text x="600" y="718" text-anchor="middle" fill="#87918c" font-family="Inter,Arial,sans-serif" font-size="11">Recommandations locales · aucun code ni prompt transmis</text>
+</svg>

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "id": "maeder.ai-cost-compass",
+  "id": "io.github.domingoeloim.ai-cost-compass",
   "name": "AI Cost Compass",
   "version": "0.1.0",
   "author": "Maeder",
@@ -14,6 +14,6 @@
     "category": "AI",
     "aliases": ["ai-cost-compass", "peak-hours", "deepseek-budget"],
     "allowMultiple": false,
-    "defaultSection": "right"
+    "defaultSection": "centerEnd"
   }
 }
