@@ -36,18 +36,21 @@ Panel {
   readonly property var recommendedSkills: Model.skillsForStack(installedSkills, project ? project.stack : [])
   readonly property bool peak: Model.isPeakAt(nowMs)
   readonly property double nextOffPeakMs: Model.nextOffPeak(nowMs)
+  readonly property bool compact: panel.availableCardWidth < Style.space(460)
+  readonly property bool darkSurface: (0.2126 * canvas.r + 0.7152 * canvas.g + 0.0722 * canvas.b) < 0.5
   readonly property color ink: Commons.Color.popups.text
-  readonly property color muted: Commons.Color.muted
+  readonly property color muted: Qt.rgba(ink.r * 0.72 + canvas.r * 0.28, ink.g * 0.72 + canvas.g * 0.28, ink.b * 0.72 + canvas.b * 0.28, 1)
   readonly property color canvas: Commons.Color.popups.background
-  readonly property color surface: Qt.lighter(canvas, 1.045)
-  readonly property color elevated: Qt.lighter(canvas, 1.09)
-  readonly property color accent: "#78a197"
-  readonly property color primary: "#496f64"
-  readonly property color green: "#8eaa9b"
-  readonly property color orange: "#c28b6d"
-  readonly property color shadow: Qt.darker(canvas, 1.55)
-  readonly property color highlight: Qt.lighter(canvas, 1.3)
-  readonly property color outline: Qt.rgba(ink.r, ink.g, ink.b, 0.14)
+  readonly property color surface: darkSurface ? Qt.lighter(canvas, 1.18) : Qt.darker(canvas, 1.035)
+  readonly property color elevated: darkSurface ? Qt.lighter(canvas, 1.3) : Qt.darker(canvas, 1.075)
+  readonly property color accent: "#7eaa99"
+  readonly property color primary: darkSurface ? "#426d60" : "#52786b"
+  readonly property color green: "#7eaa99"
+  readonly property color orange: "#d29a73"
+  readonly property color shadow: darkSurface ? Qt.darker(canvas, 1.65) : Qt.darker(canvas, 1.22)
+  readonly property color highlight: darkSurface ? Qt.lighter(canvas, 1.65) : Qt.lighter(canvas, 1.18)
+  readonly property color outline: Qt.rgba(ink.r, ink.g, ink.b, 0.16)
+  readonly property color robotColor: bar && bar.barForeground.a > 0 ? bar.barForeground : Commons.Color.foreground
 
   implicitWidth: trigger.implicitWidth
   implicitHeight: trigger.implicitHeight
@@ -129,7 +132,24 @@ Panel {
   BarIconButton {
     id: trigger
     bar: root.bar
-    text: "\uf544"
+    iconComponent: Component {
+      Item {
+        Rectangle {
+          anchors.centerIn: parent
+          width: Math.min(parent.width, parent.height) * 0.64
+          height: width * 0.72
+          radius: width * 0.24
+          color: "transparent"
+          border.width: Math.max(1.5, width * 0.09)
+          border.color: root.robotColor
+          Rectangle { width: parent.width * 0.13; height: width; radius: width / 2; x: parent.width * 0.22; y: parent.height * 0.34; color: root.robotColor }
+          Rectangle { width: parent.width * 0.13; height: width; radius: width / 2; x: parent.width * 0.65; y: parent.height * 0.34; color: root.robotColor }
+          Rectangle { width: parent.width * 0.28; height: Math.max(1.5, parent.width * 0.045); radius: 2; anchors.horizontalCenter: parent.horizontalCenter; y: parent.height * 0.67; color: root.robotColor }
+        }
+        Rectangle { width: Math.max(2, parent.width * 0.08); height: Math.max(4, parent.height * 0.17); radius: 2; anchors.horizontalCenter: parent.horizontalCenter; y: parent.height * 0.02; color: root.robotColor }
+        Rectangle { width: Math.max(4, parent.width * 0.18); height: width; radius: width / 2; anchors.horizontalCenter: parent.horizontalCenter; y: 0; color: root.robotColor }
+      }
+    }
     slotSize: Style.bar.iconSlot
     tooltipText: "AI Cost Compass"
     onPressed: function(buttonCode) { root.toggle() }
@@ -142,7 +162,9 @@ Panel {
     bar: root.bar
     open: root.opened
     focusTarget: scroll
-    contentWidth: Style.space(480)
+    padding: 0
+    borderSpec: Border.none()
+    contentWidth: panel.fittedContentWidth(Style.space(480))
     contentHeight: panel.fittedContentHeight(Style.space(740), Style.space(800))
 
     Flickable {
@@ -153,10 +175,12 @@ Panel {
       contentHeight: layout.implicitHeight
       clip: true
       boundsBehavior: Flickable.StopAtBounds
+      interactive: contentHeight > height
 
       ColumnLayout {
         id: layout
-        width: scroll.width
+        x: Style.space(16)
+        width: scroll.width - Style.space(32)
         spacing: Style.space(12)
 
         RowLayout {
@@ -173,23 +197,25 @@ Panel {
             color: root.peak ? Qt.rgba(root.orange.r, root.orange.g, root.orange.b, 0.15) : Qt.rgba(root.green.r, root.green.g, root.green.b, 0.15)
             border.width: 1
             border.color: root.peak ? Qt.rgba(root.orange.r, root.orange.g, root.orange.b, 0.32) : Qt.rgba(root.green.r, root.green.g, root.green.b, 0.32)
-            implicitWidth: statusText.implicitWidth + 24
+            implicitWidth: statusText.implicitWidth + (root.compact ? 16 : 24)
             implicitHeight: 34
-            Text { id: statusText; anchors.centerIn: parent; text: root.peak ? "Heure de pointe" : "Heure creuse"; color: root.peak ? root.orange : root.green; font.pixelSize: 12; font.weight: Font.DemiBold }
+            Text { id: statusText; anchors.centerIn: parent; text: root.peak ? (root.compact ? "Pointe" : "Heure de pointe") : (root.compact ? "Creuse" : "Heure creuse"); color: root.peak ? root.orange : root.green; font.pixelSize: 12; font.weight: Font.DemiBold }
           }
         }
 
         SoftSurface {
           Layout.fillWidth: true
-          implicitHeight: 124
+          implicitHeight: root.compact ? 150 : 124
           cornerRadius: 20
           contentPadding: Style.space(16)
           surfaceColor: root.canvas
           shadowColor: root.shadow
           highlightColor: root.highlight
-          RowLayout {
+          GridLayout {
             anchors.fill: parent
-            spacing: Style.space(16)
+            columnSpacing: Style.space(16)
+            rowSpacing: Style.space(16)
+            columns: root.compact ? 1 : 2
             ColumnLayout {
               Layout.fillWidth: true
               spacing: 7
@@ -200,6 +226,7 @@ Panel {
               }
             }
             Rectangle {
+              visible: !root.compact
               Layout.preferredWidth: 82
               Layout.preferredHeight: 82
               radius: 41
@@ -236,13 +263,13 @@ Panel {
               Rectangle {
                 width: parent.trackWidth * 3 / 24; height: parent.height; radius: 5
                 color: Qt.rgba(root.orange.r, root.orange.g, root.orange.b, 0.2)
-                Text { anchors.centerIn: parent; text: "01–04"; color: root.orange; font.pixelSize: 11; font.weight: Font.DemiBold }
+                Text { anchors.centerIn: parent; visible: !root.compact; text: "01–04"; color: root.orange; font.pixelSize: 11; font.weight: Font.DemiBold }
               }
               Rectangle { width: parent.trackWidth * 2 / 24; height: parent.height; radius: 5; color: root.elevated }
               Rectangle {
                 width: parent.trackWidth * 4 / 24; height: parent.height; radius: 5
                 color: Qt.rgba(root.orange.r, root.orange.g, root.orange.b, 0.2)
-                Text { anchors.centerIn: parent; text: "06–10"; color: root.orange; font.pixelSize: 11; font.weight: Font.DemiBold }
+                Text { anchors.centerIn: parent; visible: !root.compact; text: "06–10"; color: root.orange; font.pixelSize: 11; font.weight: Font.DemiBold }
               }
               Rectangle { width: parent.trackWidth * 14 / 24; height: parent.height; radius: 5; color: root.elevated }
             }
@@ -250,7 +277,7 @@ Panel {
               Layout.fillWidth: true
               Text { text: "00 h"; color: root.muted; font.pixelSize: 11 }
               Item { Layout.fillWidth: true }
-              Text { text: "Créneaux de pointe · UTC · lun–ven"; color: root.muted; font.pixelSize: 11 }
+              Text { text: root.compact ? "Pics 01–04 et 06–10 UTC · lun–ven" : "Créneaux de pointe · UTC · lun–ven"; color: root.muted; font.pixelSize: 11 }
               Item { Layout.fillWidth: true }
               Text { text: "24 h"; color: root.muted; font.pixelSize: 11 }
             }
@@ -265,15 +292,17 @@ Panel {
           Text { text: "USD · 1 M tokens"; color: root.muted; font.pixelSize: 11 }
         }
 
-        RowLayout {
+        GridLayout {
           Layout.fillWidth: true
-          spacing: Style.space(10)
+          columnSpacing: Style.space(10)
+          rowSpacing: Style.space(10)
+          columns: root.compact ? 1 : 2
           Repeater {
             model: Model.PRICES
             delegate: SoftSurface {
               required property var modelData
               Layout.fillWidth: true
-              Layout.preferredHeight: 132
+              Layout.preferredHeight: root.compact ? 116 : 132
               cornerRadius: 16
               contentPadding: Style.space(12)
               surfaceColor: root.canvas
@@ -295,7 +324,7 @@ Panel {
 
         SoftSurface {
           Layout.fillWidth: true
-          implicitHeight: 128
+          implicitHeight: root.compact ? 256 : 128
           cornerRadius: 16
           contentPadding: Style.space(12)
           surfaceColor: root.canvas
@@ -310,9 +339,11 @@ Panel {
               Item { Layout.fillWidth: true }
               Text { text: "Forfait · quotas restants"; color: root.muted; font.pixelSize: 11 }
             }
-            RowLayout {
+            GridLayout {
               Layout.fillWidth: true
-              spacing: Style.space(8)
+              columnSpacing: Style.space(8)
+              rowSpacing: Style.space(8)
+              columns: root.compact ? 1 : 3
               Repeater {
                 model: [
                   { label: "5 heures", usage: root.goUsage ? root.goUsage.rolling : null },
@@ -357,9 +388,11 @@ Panel {
           }
         }
 
-        RowLayout {
+        GridLayout {
           Layout.fillWidth: true
-          spacing: Style.space(12)
+          columnSpacing: Style.space(12)
+          rowSpacing: Style.space(12)
+          columns: root.compact ? 1 : 2
           ColumnLayout {
             Layout.fillWidth: true
             spacing: Style.space(5)
@@ -385,7 +418,8 @@ Panel {
             }
           }
           ColumnLayout {
-            Layout.preferredWidth: 140
+            Layout.fillWidth: true
+            Layout.preferredWidth: root.compact ? -1 : 140
             spacing: Style.space(5)
             Text { text: "Agent"; color: root.muted; font.pixelSize: 12 }
             Ui.Dropdown {
@@ -433,9 +467,11 @@ Panel {
               text: root.recommendedSkills.length ? "Skills conseillés  ·  " + root.recommendedSkills.join(" · ") : "Aucun skill associé détecté parmi ceux installés."
               color: root.accent; font.pixelSize: 12; Layout.fillWidth: true; wrapMode: Text.WordWrap
             }
-            RowLayout {
+            GridLayout {
               Layout.fillWidth: true
-              spacing: Style.space(8)
+              columnSpacing: Style.space(8)
+              rowSpacing: Style.space(8)
+              columns: root.compact ? 1 : 2
               Ui.Button {
                 Layout.fillWidth: true
                 text: root.copiedLabel === "Début copié" ? "Contexte copié" : "Copier au début"

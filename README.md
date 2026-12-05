@@ -23,7 +23,7 @@ For a local checkout, run `bash ./install.sh`. It copies the runtime files, vali
 
 ## Use
 
-Click the **AI** bar widget to open the panel. Select a project and agent, then copy either the start or end prompt. Press **Actualiser** to rescan project names, stack markers, installed skill names, and agent availability.
+Click the robot icon in the bar to open the panel. Select a project and agent, then copy either the start or end prompt. Press **Actualiser** to rescan project names, stack markers, installed skill names, and agent availability.
 
 ## Pricing and quota behavior
 
